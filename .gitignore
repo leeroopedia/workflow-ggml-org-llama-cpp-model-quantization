@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model files
+*.gguf
+*.bin
+*.safetensors
+
+# Importance matrix files
+imatrix.dat
+
+# Datasets
+wikitext-2-raw/
+hellaswag_val_full.txt
+winogrande-debiased-eval.csv
+
+# Logs
+*.log
+
+# Build artifacts
+build/
+llama.cpp/

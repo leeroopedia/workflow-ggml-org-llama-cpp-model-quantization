@@ -1,0 +1,77 @@
+# Model Quantization Configuration
+# See README.md for full documentation of all parameters.
+
+# --- Paths ---
+# Path to the llama.cpp installation directory (containing built binaries).
+# Set via CLI --llama-cpp-dir or LLAMA_CPP_DIR environment variable.
+llama_cpp_dir: null
+
+# Input GGUF model (FP16 or FP32).
+input_model: null
+
+# Output quantized model path. Auto-generated if not specified.
+output_model: null
+
+# --- Quantization ---
+# Quantization type. Common choices:
+#   Q4_K_M  - Good balance of size and quality (recommended default)
+#   Q5_K_M  - Higher quality, larger size
+#   Q8_0    - Near-lossless, largest quantized size
+#   Q4_0    - Simple 4-bit, fastest inference
+#   IQ4_XS  - Importance-matrix optimized 4-bit
+#   Q2_K    - Aggressive 2-bit (requires imatrix)
+quant_type: Q4_K_M
+
+# Number of threads for quantization. 0 = auto-detect.
+threads: 0
+
+# --- Advanced Quantization Options ---
+# Allow requantizing already-quantized tensors.
+allow_requantize: false
+
+# Disable k-quant mixtures; quantize all tensors uniformly.
+pure: false
+
+# Leave output.weight tensor unquantized for higher quality.
+leave_output_tensor: false
+
+# Preserve the shard structure of the input file.
+keep_split: false
+
+# Override type for the output tensor (e.g., q5_k, q6_k). Null = default.
+output_tensor_type: null
+
+# Override type for token embedding tensor. Null = default.
+token_embedding_type: null
+
+# --- Importance Matrix (optional) ---
+# Path to a pre-computed importance matrix file (.gguf).
+imatrix_path: null
+
+# Generate an importance matrix before quantization.
+generate_imatrix: false
+
+# Path to calibration text file for imatrix generation.
+imatrix_calibration_file: null
+
+# Number of chunks to process for imatrix generation. -1 = all.
+imatrix_chunks: -1
+
+# Output path for the generated importance matrix.
+imatrix_output: imatrix.gguf
+
+# --- Validation (optional) ---
+# Run perplexity evaluation after quantization.
+validate: false
+
+# Path to evaluation dataset (e.g., wikitext-2-raw/wiki.test.raw).
+validation_dataset: null
+
+# Evaluation type: perplexity, hellaswag, winogrande.
+validation_type: perplexity
+
+# Context size for validation.
+validation_ctx_size: 512
+
+# Number of chunks for perplexity evaluation. -1 = all.
+validation_chunks: -1
